@@ -1,0 +1,14 @@
+# Data of the personal Vikunja instance, never part of the submission
+db/
+files/
+
+node_modules/
+test-results/
+playwright-report/
+
+# Saved test logins
+playwright/.auth/
+
+# Local only
+.venv/
+.~lock.*

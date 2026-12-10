@@ -1,0 +1,20 @@
+{
+  "name": "vikunja-qa",
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "playwright test",
+    "typecheck": "tsc --noEmit",
+    "report": "playwright show-report",
+    "test:api": "playwright test --project=api",
+    "test:ui": "playwright test --project=ui",
+    "test:smoke": "playwright test --grep @smoke"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2",
+    "@types/node": "20.19.43",
+    "typescript": "5.9.3"
+  }
+}

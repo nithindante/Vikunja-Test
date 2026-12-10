@@ -1,0 +1,9 @@
+POST /api/v1/register, 8 at once, Vikunja 2.8.0, SQLite, 2026-12-09T19:16:35.389Z
+register 500  then login 403  {"message":"Internal Server Error"}
+register 200  then login 200  
+register 500  then login 403  {"message":"Internal Server Error"}
+register 500  then login 403  {"message":"Internal Server Error"}
+register 500  then login 403  {"message":"Internal Server Error"}
+register 500  then login 403  {"message":"Internal Server Error"}
+register 500  then login 403  {"message":"Internal Server Error"}
+register 500  then login 403  {"message":"Internal Server Error"}
