@@ -10,7 +10,8 @@
     "report": "playwright show-report",
     "test:api": "playwright test --project=api",
     "test:ui": "playwright test --project=ui",
-    "test:smoke": "playwright test --grep @smoke"
+    "test:smoke": "playwright test --grep @smoke",
+    "test:perf": "docker run --rm -i --network host -e PROFILE grafana/k6:2.4.0 run - < tests/performance/load.js"
   },
   "devDependencies": {
     "@playwright/test": "1.65.2",

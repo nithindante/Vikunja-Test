@@ -26,7 +26,46 @@ npm test
 | `npm run typecheck` | Type-check the TypeScript |
 | `npm run report` | Open the HTML report |
 
-API docs, while the server is running (`docker compose up`): http://localhost:3456/api/v1/docs
+## Open the application
+
+```sh
+docker compose up        # Ctrl+C to stop
+```
+
+| What | Address |
+|---|---|
+| Web application | http://localhost:3456 |
+| Registration page | http://localhost:3456/register |
+| API docs | http://localhost:3456/api/v1/docs |
+
+There is no preset login: register an account first, with a password of at least 8 characters. Because of
+DEF-001 the password field can empty itself when you leave it, so type the password last and press Enter
+without clicking elsewhere. Accounts, projects and tasks are lost when the container stops.
+
+## Performance
+
+A [k6](https://k6.io) script covers login, task create/complete and search. It needs Linux (it uses Docker host
+networking) and a running server. Use a freshly started one, because each run adds users and tasks.
+
+```sh
+docker compose up -d
+npm run test:perf                  # smoke: 3 users, 1 minute
+PROFILE=load npm run test:perf     # load: 10 users, 5 minutes
+docker compose down
+```
+
+Load run on 10 December 2026 (one local machine, in-memory SQLite, so a baseline only):
+
+| Request | p95 | Failed |
+|---|---|---|
+| Login | 405 ms | 0% |
+| Create task | 18 ms | 15.2% |
+| Complete task | 40 ms | 8.4% |
+| Search | 23 ms | 0% |
+
+The load run fails its thresholds: concurrent task writes return 500 "database is locked", the same error as
+DEF-005. Full output: [evidence/PERF-load.txt](evidence/PERF-load.txt). The strategy is in the test plan.
+It is not part of CI.
 
 ## Known failures
 
