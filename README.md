@@ -2,8 +2,6 @@
 
 Tests for Vikunja 2.8.0, run locally in Docker.
 
-**Status:** 20 selected cases are automated (see the [test plan](<Test Plan Vikunja Task Management Application.docx>)). `Manual_Test_Cases_Vikunja.xlsx` holds 78 manual cases, 77 of them executed (72 Pass, 5 Fail) and 1 marked N/A, and the defect log; screenshot evidence is in `evidence/`. A GitHub Actions workflow is written but has not yet run on GitHub. Performance work is not done yet.
-
 ## Run
 
 Needs Docker (running, usable without `sudo`), Node.js 20 or newer, and a free port 3456.
