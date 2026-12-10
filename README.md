@@ -2,7 +2,7 @@
 
 Tests for Vikunja 2.8.0, run locally in Docker.
 
-**Status:** 20 selected cases are automated (see the [test plan](<Test Plan Vikunja Task Management Application.docx>)). `Manual_Test_Cases_Vikunja.xlsx` holds 78 manual cases, 77 of them executed (72 Pass, 5 Fail) and 1 marked N/A, and the defect log; screenshot evidence is in `evidence/`. The [GitHub Actions workflow](https://github.com/nithindante/Vikunja-Test/actions/runs/48483593360) has run on GitHub: the type-check passed and the test step failed, which is expected while DEF-001 is open (see Known failures)
+**Status:** 20  cases are automated ((<Test Plan Vikunja Task Management Application.docx>)). `Manual_Test_Cases_Vikunja.xlsx` holds 78 manual cases, 77 of them executed (72 Pass, 5 Fail) and 1 marked N/A, and the defect log; screenshot is in `evidence/`.
 
 ## Run
 
